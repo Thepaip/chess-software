@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chess ULPGC — Partidas Online & Historial</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+    <div class="brand">♟ Chess<strong>ULPGC</strong></div>
+    <div id="nodeBadge" class="node-badge">Backend: Conectando...</div>
+</header>
+
+<div class="layout">
+    <aside class="panel">
+        <div class="card">
+            <h2>1. Crear o Unirse</h2>
+            <input type="text" id="playerName" placeholder="Tu nombre (ej. Ana)" maxlength="24">
+            <input type="text" id="roomName" placeholder="Nombre de sala (opcional)" maxlength="30">
+            <select id="preferredColor">
+                <option value="WHITE">Jugar con Blancas</option>
+                <option value="BLACK">Jugar con Negras</option>
+            </select>
+            <button id="createRoomBtn" class="btn primary">Crear Sala</button>
+            <hr style="border-color:#45423e">
+            <div class="row">
+                <input type="text" id="joinCodeInput" placeholder="Código sala" maxlength="8">
+                <button id="joinRoomBtn" class="btn">Unirse</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="row space-between">
+                <h3>Salas Activas</h3>
+                <button id="refreshRoomsBtn" class="btn small">↻</button>
+            </div>
+            <ul id="roomsList" class="rooms-list"></ul>
+        </div>
+    </aside>
+
+    <main class="panel">
+        <div class="players-bar">
+            <span id="blackPlayerLabel">♚ Negras: Esperando...</span>
+            <span id="turnPill" class="pill">Turno: WHITE</span>
+        </div>
+        <div id="chessBoard" class="chess-board"></div>
+        <div class="players-bar">
+            <span id="whitePlayerLabel">♔ Blancas: Invitado</span>
+            <div class="row">
+                <button id="exportBtn" class="btn small" title="Exportar resumen TXT (Kata 2)">Exportar TXT</button>
+                <span id="roomCodePill" class="pill">Sin sala</span>
+            </div>
+        </div>
+        <div id="toast" class="toast">Crea una sala o únete con un código para jugar.</div>
+    </main>
+
+    <aside class="panel">
+        <div class="card">
+            <div class="row space-between">
+                <h3>Historial & Replay</h3>
+                <div class="row">
+                    <button id="prevMoveBtn" class="btn small">&lt;</button>
+                    <button id="nextMoveBtn" class="btn small">&gt;</button>
+                    <button id="liveBtn" class="btn small primary">Vivo</button>
+                </div>
+            </div>
+            <ol id="movesList" class="moves-list"></ol>
+        </div>
+
+        <div class="card">
+            <h3>Chat en Vivo</h3>
+            <div id="chatMessages" class="chat-messages"></div>
+            <form id="chatForm" class="row">
+                <input type="text" id="chatInput" placeholder="Mensaje...">
+                <button type="submit" class="btn">Enviar</button>
+            </form>
+        </div>
+    </aside>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
