@@ -1,5 +1,6 @@
-const API_BASE = window.location.port === "63342" ? "http://localhost:8080" : "";
-const WS_BASE = window.location.port === "63342"
+const IS_LOCAL_DEV = window.location.protocol === "file:" || window.location.port === "63342";
+const API_BASE = IS_LOCAL_DEV ? "http://localhost:8080" : "";
+const WS_BASE = IS_LOCAL_DEV
     ? "ws://localhost:8080"
     : `${window.location.protocol === "https:" ? "wss:" : "ws:"}//${window.location.host}`;
 
