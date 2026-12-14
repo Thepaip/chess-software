@@ -1,0 +1,5 @@
+software\ulpgc\chess\infrastructure\web\ChessWebAndClientIntegrationTest.class
+software\ulpgc\chess\domain\MoveValidatorTest.class
+software\ulpgc\chess\infrastructure\persistence\PersistenceAdaptersTest$1.class
+software\ulpgc\chess\infrastructure\io\GameStreamIoTest.class
+software\ulpgc\chess\infrastructure\persistence\PersistenceAdaptersTest.class

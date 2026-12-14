@@ -1,6 +1,6 @@
 # Compilación y empaquetado
-target/
-/out/
+/target/
+out/
 build/
 bin/
 *.class
